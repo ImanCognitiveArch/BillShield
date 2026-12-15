@@ -88,4 +88,8 @@ Created by Iman Khorami (ImanCognitiveArch) — BillClarityKit
 
 Original project: https://github.com/ImanCognitiveArch/BillShield
 
+Copyright © 2026 Iman Khorami
+
 License: MIT — see [LICENSE](LICENSE). If you reuse this code, keep this attribution.
+
+Community database setup applies [community_gif_urls.sql](supabase/community_gif_urls.sql) after the existing community migrations. Presets render in comments, and external GIFs can be loaded in the card by the reader.

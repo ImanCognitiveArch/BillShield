@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Compare a medical bill with your EOB, look up unclaimed property, and prepare a rental deposit request. Your documents stay in your browser.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self' https://fuqgolikapfabicywdvr.supabase.co; worker-src 'self' blob:; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self' https://fuqgolikapfabicywdvr.supabase.co; worker-src 'self' blob:; img-src 'self' data: blob: https:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>BillClarityKit • Know what you owe</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="stylesheet" href="style.css">
@@ -74,7 +74,7 @@
 <form id="comment-form"><div class="reply-controls" id="reply-controls" hidden><span id="reply-label"></span> <button id="cancel-reply" type="button" class="secondary">Cancel reply</button></div>
 <label for="nickname">Nickname (optional)</label><input id="nickname" maxlength="32" placeholder="Anonymous">
 <label for="comment">Your post</label><textarea id="comment" rows="3" minlength="2" maxlength="700" required></textarea>
-<details id="gif-picker"><summary>Add a GIF</summary><div class="gif-grid" id="gif-options"></div><label>Or add a direct HTTPS .gif link<input id="gif-url" type="url" maxlength="400" placeholder="https://…/reaction.gif"></label><p class="hint">External GIF links open only when a reader chooses them.</p></details>
+<details id="gif-picker"><summary>Add a GIF</summary><div class="gif-grid" id="gif-options"></div><label>Or add a direct HTTPS .gif link<input id="gif-url" type="text" inputmode="url" maxlength="400" placeholder="https://…/reaction.gif"></label><p class="hint">Readers can choose to show external GIFs in the comment or open them directly.</p></details>
 <div class="actions"><span id="gif-selection"></span><button id="clear-gif" type="button" class="secondary" hidden>Remove GIF</button><button>Post comment</button></div>
 </form>
 <p id="comment-status" class="status" role="status"></p>
@@ -84,5 +84,5 @@
 <section id="creator" class="workspace creator"><div><h2>Have an idea for a new free tool?</h2><p>Tell the creator what bill, contract, or everyday expense you’d like to understand. Your suggestion goes to the creator’s inbox.</p><p class="hint">Leave out personal details and account numbers.</p></div>
 <form id="feature-form"><label for="feature-idea">Your suggestion</label><textarea id="feature-idea" rows="3" minlength="8" maxlength="1000" required></textarea><button>Send to Creator</button><p id="feature-status" class="status" role="status"></p></form></section>
 </main>
-<footer class="wrap">BillClarityKit v0.3.2 · MIT License · Informational only, not medical or legal advice. Verify with your billing office and your state’s official housing site.<p>Informational only, not medical advice. Prices are reference acquisition costs, not your final price. Confirm with your pharmacist.</p><p>Built by Iman Khorami (ImanCognitiveArch) — BillClarityKit<br><a href="https://github.com/ImanCognitiveArch/BillShield">Original project: https://github.com/ImanCognitiveArch/BillShield</a></p></footer>
+<footer class="wrap">BillClarityKit v0.3.3 · © 2026 Iman Khorami · MIT License · Informational only, not medical or legal advice. Verify with your billing office and your state’s official housing site.<p>Informational only, not medical advice. Prices are reference acquisition costs, not your final price. Confirm with your pharmacist.</p><p>Built by Iman Khorami (ImanCognitiveArch) — BillClarityKit<br><a href="https://github.com/ImanCognitiveArch/BillShield">Original project: https://github.com/ImanCognitiveArch/BillShield</a></p></footer>
 </body></html>

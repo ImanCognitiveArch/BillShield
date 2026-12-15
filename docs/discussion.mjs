@@ -9,7 +9,14 @@ async function request(path, options) {
   return response.status === 204 ? null : response.json();
 }
 const reactions = {shock:'Bill shock',celebrate:'Celebration',saved:'Money saved',thanks:'Thank you',wow:'Good to know',victory:'Victory'};
-const directGif = /^https:\/\/[a-z\d][a-z\d.-]+\/[a-z\d._~/%+-]+\.gif$/i;
+const directGif = /^https:\/\/[a-z0-9][a-z0-9.-]*\.[a-z]{2,}\/[a-z0-9._~/%+/-]+\.gif(?:\?[a-z0-9._~/%+&=:-]+)?$/i;
+export function normalizeGif(value) {
+  if (typeof value !== 'string') return null;
+  const candidate = value.trim();
+  const key = /^(?:\.\/)?(?:gifs|reactions)\/([a-z]+)\.gif$/.exec(candidate)?.[1] ?? candidate;
+  if (Object.hasOwn(reactions,key)) return 'reactions/' + key + '.gif';
+  return candidate.length <= 400 && directGif.test(candidate) ? candidate : null;
+}
 function node(tag,text,className) {
   const item = document.createElement(tag);
   if (text) item.textContent = text;
@@ -22,10 +29,11 @@ function button(text,action) {
   item.onclick = action;
   return item;
 }
-function image(key) {
+function image(src,alt) {
   const item = node('img',null,'reaction-gif');
-  item.src = 'reactions/' + key + '.gif';
-  item.alt = reactions[key];
+  item.referrerPolicy = 'no-referrer';
+  item.alt = alt;
+  item.src = src;
   return item;
 }
 function identity() {
@@ -49,7 +57,7 @@ export function connectDiscussion() {
   let replyTo = null, selected = null, refreshing = false, refreshAgain = false;
   const votes = new Map();
   function pick(key) {
-    selected = key;
+    selected = normalizeGif(key);
     $('gif-selection').textContent = key ? 'GIF: ' + reactions[key] : '';
     $('clear-gif').hidden = !key && !$('gif-url').value;
     for (const control of $('gif-options').children) control.setAttribute('aria-pressed',String(control.value === key));
@@ -58,7 +66,7 @@ export function connectDiscussion() {
     const item = button(label,() => { $('gif-url').value = ''; pick(key); });
     item.value = key;
     item.setAttribute('aria-pressed','false');
-    item.append(image(key));
+    item.append(image(normalizeGif(key),''));
     $('gif-options').append(item);
   }
   $('gif-url').oninput = () => pick(null);
@@ -74,13 +82,23 @@ export function connectDiscussion() {
     const article = node('article',null,row.creator ? 'owner-post' : '');
     article.append(node('b',row.author + (row.creator ? ' · Creator' : '')),
       node('span',' · ' + new Date(row.created_at).toLocaleDateString('en-US')),node('p',row.body));
-    if (Object.hasOwn(reactions,row.gif)) article.append(image(row.gif));
-    else if (row.gif && directGif.test(row.gif)) {
+    const gif = normalizeGif(row.gif_url ?? row.gif);
+    if (gif?.startsWith('reactions/')) {
+      const key = gif.slice('reactions/'.length,-'.gif'.length);
+      article.append(image(gif,reactions[key]));
+    } else if (gif) {
+      const preview = button('Show external GIF',() => {
+        const animation = image(gif,'GIF attached to this comment');
+        animation.addEventListener('error',() => animation.replaceWith(node('p','The host could not display this GIF.')), {once:true});
+        preview.replaceWith(animation);
+      });
       const link = node('a','Open external GIF');
-      link.href = row.gif;
+      link.href = gif;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      article.append(link);
+      const attachment = node('div',null,'gif-attachment');
+      attachment.append(preview,link);
+      article.append(attachment);
     }
     const actions = node('div',null,'actions');
     const thumbsUp = button('Like ' + row.likes,() => vote(1));
@@ -110,7 +128,7 @@ export function connectDiscussion() {
   async function refresh(manual = false) {
     if (refreshing) { refreshAgain ||= manual; return; }
     refreshing = true;
-    const columns = 'select=id,parent_id,author,creator,body,gif,likes,dislikes,created_at';
+    const columns = 'select=id,parent_id,author,creator,body,gif_url,likes,dislikes,created_at';
     try {
       const roots = await request('billshield_comments?' + columns + '&parent_id=is.null&order=id.desc&limit=30');
       const replies = roots.length ? await request('billshield_comments?' + columns +
@@ -136,11 +154,12 @@ export function connectDiscussion() {
     event.preventDefault();
     const send = form.querySelector('button:not([type])');
     const external = $('gif-url').value.trim();
-    if (external && !directGif.test(external)) { status.textContent = 'Use a direct HTTPS link ending in .gif.'; return; }
+    const gif = external ? normalizeGif(external) : selected;
+    if (external && !gif) { status.textContent = 'Use a direct HTTPS GIF link or choose a preset.'; return; }
     send.disabled = true;
     try {
       await rpc('billshield_public_post',{message:$('comment').value,nickname:$('nickname').value,
-        gif_choice:external || selected,reply_to:replyTo,visitor:guest});
+        gif_choice:gif,reply_to:replyTo,visitor:guest});
       $('comment').value = $('gif-url').value = '';
       pick(null);
       target(null);

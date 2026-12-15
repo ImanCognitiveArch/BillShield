@@ -105,3 +105,5 @@ revoke all on function public.billshield_public_post(text,text,text,bigint,uuid)
 grant execute on function public.billshield_public_post(text,text,text,bigint,uuid),
   public.billshield_vote(bigint,uuid,smallint), public.billshield_feature_request(text,uuid)
   to anon,authenticated;
+
+-- For preset path and external GIF support, apply community_gif_urls.sql next.
