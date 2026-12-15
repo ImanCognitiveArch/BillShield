@@ -78,3 +78,5 @@ To build the single-file offline edition, run the local setup above, then `pytho
 The CMS file has no prescription-volume ranking. The published catalog covers the requested medicines without inventing a top-200 order. Brand names are search aliases for generic references. If the same product description has multiple CMS rates, match the NDC on the package. For an inhaler use the package weight in grams as dispensed. The source snapshot date and the rate's effective date are separate.
 
 The published site requests static snapshots from its own origin. The offline HTML embeds those files and stays at the downloaded version's snapshot. User inputs remain in memory in both editions. RSS updates apply to public reference data and headlines.
+
+The refresh also tries the FDA-listed legacy MedWatch feed URL and the FTC consumer protection press-release feed when a primary URL is unavailable. A fallback headline is labeled with its actual source.

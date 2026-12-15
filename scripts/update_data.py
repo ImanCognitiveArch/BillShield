@@ -19,6 +19,8 @@ DATA = ROOT / "docs" / "data"
 CMS = "https://data.medicaid.gov/data.json"
 FDA = "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/medwatch/rss.xml"
 FTC = "https://consumer.ftc.gov/blog/gd-rss.xml"
+FDA_LEGACY = "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/MedWatch/rss.xml"
+FTC_PROTECTION = "https://www.ftc.gov/feeds/press-release-consumer-protection.xml"
 TODAY = datetime.now(timezone.utc).date()
 
 def fetch(url):
@@ -133,6 +135,23 @@ def rss(stream, url, source):
         raise ValueError(f"{source}: no valid feed items")
     return list(records.values())
 
+def read_feed(candidates, supplied):
+    if supplied:
+        url, source = candidates[0]
+        with supplied.open("rb") as stream:
+            return rss(stream,url,source)
+    errors = []
+    for url, source in candidates:
+        try:
+            with fetch(url) as stream:
+                items = rss(stream,url,source)
+            print(f"{source}: loaded {len(items)} items from {url}")
+            return items
+        except (OSError, ValueError, TypeError, ET.ParseError) as error:
+            errors.append(f"{url}: {error}")
+            print(f"::warning::Feed endpoint failed: {errors[-1]}")
+    raise ValueError("; ".join(errors))
+
 def update(args):
     DATA.mkdir(parents=True, exist_ok=True)
     if args.target in {"all","nadac"}:
@@ -157,10 +176,8 @@ def update(args):
             print(f"::warning::NADAC refresh failed; keeping last good file: {error}")
     if args.target in {"all","alerts"}:
         try:
-            entries = []
-            for url, source, supplied in [(FDA,"FDA MedWatch",args.fda_xml),(FTC,"FTC Consumer Alerts",args.ftc_xml)]:
-                with supplied.open("rb") if supplied else fetch(url) as stream:
-                    entries.extend(rss(stream,url,source))
+            entries = read_feed([(FDA,"FDA MedWatch"),(FDA_LEGACY,"FDA MedWatch")],args.fda_xml)
+            entries += read_feed([(FTC,"FTC Consumer Alerts"),(FTC_PROTECTION,"FTC Consumer Protection")],args.ftc_xml)
             newest = sorted(entries,key=lambda entry:(entry["date"],entry["link"]),reverse=True)
             items = list({item["link"]:item for item in reversed(newest)}.values())
             items = sorted(items,key=lambda entry:(entry["date"],entry["link"]),reverse=True)[:10]
