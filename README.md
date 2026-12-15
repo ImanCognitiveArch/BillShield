@@ -73,10 +73,19 @@ To build the single-file offline edition, run the local setup above, then `pytho
 | --- | --- | --- |
 | [NADAC snapshot](docs/data/nadac.json) | Current eligible weekly snapshot from the official CMS CSV catalog. Covers the curated generic entries and brand search aliases. | Keep the last valid snapshot on network, schema, or coverage failure. |
 | [Safety alerts](docs/data/alerts.json) | [FDA MedWatch](https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program/subscribe-medwatch-safety-alerts) and [FTC Consumer Alerts](https://consumer.ftc.gov/consumer-alerts) RSS. Lists up to 10 headlines. | Keep the last valid file if either feed fails. |
-| [Data refresh workflow](.github/workflows/update-prices.yml) | Mondays at 09:00 UTC and on manual dispatch. Checks both sources independently and calls the Pages workflow when a data commit is created. | Unchanged files produce no commit. A failed push cannot trigger a publication. |
+| [Data refresh workflow](.github/workflows/update-prices.yml) | Mondays at 16:00 UTC (08:00 PST / 09:00 PDT) and on manual dispatch. Checks both sources independently and calls the Pages workflow when a data commit is created. | Unchanged files produce no commit. A failed push cannot trigger a publication. |
 
 The CMS file has no prescription-volume ranking. The published catalog covers the requested medicines without inventing a top-200 order. Brand names are search aliases for generic references. If the same product description has multiple CMS rates, match the NDC on the package. For an inhaler use the package weight in grams as dispensed. The source snapshot date and the rate's effective date are separate.
 
 The published site requests static snapshots from its own origin. The offline HTML embeds those files and stays at the downloaded version's snapshot. User inputs remain in memory in both editions. RSS updates apply to public reference data and headlines.
 
-The refresh also tries the FDA-listed legacy MedWatch feed URL and the FTC consumer protection press-release feed when a primary URL is unavailable. A fallback headline is labeled with its actual source.
+The refresh also tries the official FDA Recalls and Press Releases feeds and the FTC consumer protection press-release feed when a primary URL is unavailable. A fallback headline is labeled with its actual source.
+
+
+## Author
+
+Created by Iman Khorami (ImanCognitiveArch) — BillClarityKit
+
+Original project: https://github.com/ImanCognitiveArch/BillShield
+
+License: MIT — see [LICENSE](LICENSE). If you reuse this code, keep this attribution.

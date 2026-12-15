@@ -19,12 +19,13 @@ DATA = ROOT / "docs" / "data"
 CMS = "https://data.medicaid.gov/data.json"
 FDA = "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/medwatch/rss.xml"
 FTC = "https://consumer.ftc.gov/blog/gd-rss.xml"
-FDA_LEGACY = "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/MedWatch/rss.xml"
+FDA_RECALLS = "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/recalls/rss.xml"
+FDA_PRESS = "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml"
 FTC_PROTECTION = "https://www.ftc.gov/feeds/press-release-consumer-protection.xml"
 TODAY = datetime.now(timezone.utc).date()
 
 def fetch(url):
-    return urlopen(Request(url, headers={"User-Agent": "BillClarityKit/0.3 official-source updater"}), timeout=90)
+    return urlopen(Request(url, headers={"User-Agent": "BillClarityKit/1.0 (+https://github.com/ImanCognitiveArch/BillShield)"}), timeout=90)
 
 def previous(filename):
     path = DATA / filename
@@ -176,7 +177,7 @@ def update(args):
             print(f"::warning::NADAC refresh failed; keeping last good file: {error}")
     if args.target in {"all","alerts"}:
         try:
-            entries = read_feed([(FDA,"FDA MedWatch"),(FDA_LEGACY,"FDA MedWatch")],args.fda_xml)
+            entries = read_feed([(FDA,"FDA MedWatch"),(FDA_RECALLS,"FDA Recalls"),(FDA_PRESS,"FDA Press Releases")],args.fda_xml)
             entries += read_feed([(FTC,"FTC Consumer Alerts"),(FTC_PROTECTION,"FTC Consumer Protection")],args.ftc_xml)
             newest = sorted(entries,key=lambda entry:(entry["date"],entry["link"]),reverse=True)
             items = list({item["link"]:item for item in reversed(newest)}.values())

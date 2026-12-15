@@ -20,3 +20,12 @@
 | --- | --- | --- | --- | --- |
 | Four browser tools, original 100×100 logo and favicon, public badges and user-flow diagram. | Drug Price Truth with official CMS rates; weekly FDA and FTC headline refresh. | CMS has no verified volume field in the NADAC source. | Scam Text Checker is queued. Local Help Finder, True Rent Calculator and Paperwork Letter Builder remain in the backlog. | Repository rename would change the Pages URL; keep the historic slug until a link migration is chosen. |
 | Local folder is BillClarityKit. | Public project retains the original Pages address. | Existing GitHub Pages address is outside automatic GitHub repository redirects. | Owner-led launch on r/SideProject or Show HN. | Decide whether to migrate the public address or preserve it. |
+
+
+## v0.3.2
+
+| Area | Status |
+| --- | --- |
+| Authorship | Site footer, offline build, README, package metadata, and MIT copyright notice identify the creator. |
+| Data refresh | Mondays at 16:00 UTC (08:00 PST / 09:00 PDT). The updater tries official FDA MedWatch, Recalls, then Press Releases and labels the source used. |
+| Next tool | Scam Text Checker remains queued. |

@@ -1,1 +1,1 @@
-{"private":true,"scripts":{"test":"node --test"},"dependencies":{"pdfjs-dist":"6.5.438","tesseract.js":"7.0.0","@tesseract.js-data/eng":"1.0.0"}}
+{"author":"Iman Khorami (ImanCognitiveArch)","private":true,"scripts":{"test":"node --test"},"dependencies":{"pdfjs-dist":"6.5.438","tesseract.js":"7.0.0","@tesseract.js-data/eng":"1.0.0"}}

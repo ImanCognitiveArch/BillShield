@@ -1,7 +1,8 @@
 name: Refresh NADAC and official alerts
 on:
   schedule:
-    - cron: '0 9 * * 1'
+    # Mondays at 08:00 PST / 09:00 PDT (16:00 UTC)
+    - cron: '0 16 * * 1'
   workflow_dispatch:
 concurrency:
   group: official-data-refresh
