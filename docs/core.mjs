@@ -37,8 +37,19 @@ export function medicalLetter(questions) {
   return ['Subject: Request for an itemized statement and account review','Dear Billing Office,','I am writing about account [account number] for services on [service date]. Please send an itemized statement showing each service, code, modifier, unit count, adjustment, insurance payment and patient payment.',...questions,'Please tell me whom to contact if I disagree with the review and let me know about any applicable deadlines.','Thank you,\n[Your name]\n[Preferred contact method]'].join('\n\n');
 }
 export const rules = {
-  California:{days:21, note:'Common California residential rule under Civil Code § 1950.5. Check exceptions and any separate timing for estimated repairs.'},
-  'New York':{days:14, note:'Applies when GOB § 7-108(1-a) governs your tenancy. Check coverage, including rent-regulated tenancies, before relying on the date.'}
+  California:{days:21, note:'Common California residential rule under Civil Code § 1950.5. Check exceptions and any separate timing for estimated repairs.', source:'https://oag.ca.gov/system/files/media/Know-Your-Rights-Security-Deposits-English.pdf'},
+  'New York':{days:14, note:'Applies when GOB § 7-108(1-a) governs your tenancy. Check coverage, including rent-regulated tenancies, before relying on the date.', source:'https://www.nysenate.gov/legislation/laws/GOB/7-108'},
+  Washington:{days:30,note:'Measured from both lease termination and vacancy. Use the later date if they differ.',source:'https://app.leg.wa.gov/rcw/default.aspx?cite=59.18.280'},
+  Oregon:{days:31,note:'Measured once the tenancy ends and possession has been delivered. Use the later date if they differ.',source:'https://www.oregonlegislature.gov/bills_laws/ors/ors090.html#90.300'},
+  Texas:{days:30,note:'Measured from surrender. The landlord’s refund duty also depends on receiving your written forwarding address.',source:'https://guides.sll.texas.gov/landlord-tenant-law/security-deposit-refunds'},
+  Ohio:{days:30,note:'Measured after lease termination and delivery of possession. Use the later date if they differ and provide a forwarding address.',source:'https://codes.ohio.gov/ohio-revised-code/section-5321.16'},
+  Michigan:{days:30,note:'For mailing any itemized damages and remainder after occupancy ends. Check the forwarding-address rules.',source:'https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-554-609'},
+  'North Carolina':{days:30,note:'Measured after termination and return of possession. If deductions are still being calculated, an interim account may be followed by a final account within 60 days.',source:'https://www.ncleg.gov/enactedlegislation/statutes/html/bysection/chapter_42/gs_42-52.html'},
+  Pennsylvania:{days:30,note:'Use the earlier of lease termination and accepted surrender. Check the written forwarding-address rule.',source:'https://www.attorneygeneral.gov/wp-content/uploads/ConsumerTenant-Landlord-Guide.pdf'},
+  'New Jersey':{days:30,note:'Generally measured from lease termination. Check shorter timelines for applicable displacement exceptions.',source:'https://www.nj.gov/dca/codes/publications/pdf_lti/sdepsit_law.pdf'},
+  Virginia:{days:45,note:'Use the later of tenancy termination and vacancy. Check whether a special extension applies.',source:'https://law.lis.virginia.gov/vacode/title55.1/chapter12/article2/section55.1-1226/'},
+  Maryland:{days:45,note:'Measured from the end of tenancy. Check exceptions including abandonment or eviction.',source:'https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&section=8-203'},
+  Minnesota:{days:21,note:'Generally measured from tenancy termination after providing a mailing address or delivery directions. Condemnation has a different timeline.',source:'https://www.revisor.mn.gov/statutes/cite/504B.178'}
 };
 export function deadline(date, days) {
   if (!/^\d{4}-\d\d-\d\d$/.test(date)) return null;

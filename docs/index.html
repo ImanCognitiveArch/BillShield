@@ -6,18 +6,19 @@
 <meta name="description" content="Compare a medical bill with your EOB, look up unclaimed property, and prepare a rental deposit request. Your documents stay in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self' https://fuqgolikapfabicywdvr.supabase.co; worker-src 'self' blob:; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>BillShield • Know what you owe</title>
+<title>BillClarityKit • Know what you owe</title>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.mjs"></script>
 </head>
 <body>
-<header class="bar wrap"><a class="brand" href="./"><span aria-hidden="true">B</span> BillShield</a><a href="https://github.com/ImanCognitiveArch/BillShield">Source on GitHub</a></header>
+<header class="bar wrap"><a class="brand" href="./"><span aria-hidden="true">B</span> BillClarityKit</a><a href="https://github.com/ImanCognitiveArch/BillShield">Source on GitHub</a></header>
 <main class="wrap">
 <section class="hero">
-<div><p class="eyebrow">FREE TOOLS FOR U.S. HOUSEHOLDS</p><h1>Know what<br>you owe.</h1><p>Read a confusing medical bill, search for money in your name, or follow up on a rental deposit. Get a concrete next step without handing over your documents.</p><button id="demo" type="button">Try a sample bill</button></div>
+<div><p class="eyebrow">FREE TOOLS FOR U.S. HOUSEHOLDS</p><h1>Know what<br>you owe.</h1><div class="pledge"><strong>100% Free — and always will be free, forever.</strong><span>No paywalls, no hidden fees, no account required. Your tool inputs and documents stay on your device.</span></div><p>Read a confusing medical bill, search for money in your name, or follow up on a rental deposit. Get a concrete next step without handing over your documents.</p><button id="demo" type="button">Try a sample bill</button></div>
 <aside aria-label="Example medical bill comparison"><div class="receipt"><b>Medical bill review</b><small>FICTIONAL EXAMPLE</small><p>Provider balance <strong>$180.00</strong></p><p>EOB patient share <strong>$120.00</strong></p><p class="difference">Difference to ask about <strong>$60.00</strong></p></div></aside>
 </section>
-<nav aria-label="Tools"><a href="#medical" data-tool="medical">Medical bills</a><a href="#money" data-tool="money">Unclaimed money</a><a href="#deposit" data-tool="deposit">Rental deposits</a></nav>
+<section class="pipeline-card" aria-label="Project pipeline"><a href="#medical">Bill Decoder <small>Live</small></a><a href="#money">Lost Money Finder <small>Live</small></a><a href="#deposit">Deposit Defender <small>Live</small></a></section>
+<nav aria-label="Tools"><a href="#medical" data-tool="medical">Medical bills</a><a href="#money" data-tool="money">Unclaimed money</a><a href="#deposit" data-tool="deposit">Rental deposits</a><a href="#pipeline" data-tool="pipeline">Pipeline</a></nav>
 <section id="workspace" class="workspace">
 <section id="medical" data-panel>
 <h2>Review a medical bill</h2><p>Paste itemized lines or extract text from a file. Check extracted text against the original before reviewing.</p>
@@ -26,6 +27,7 @@
 <label for="file">Read a PDF or photo on this device</label><input id="file" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp"><p class="status" id="file-status" role="status"></p>
 <div class="fields"><label>Provider's balance due ($)<input id="balance" type="number" min="0" max="99999999" step=".01" inputmode="decimal" placeholder="Optional"></label><label>EOB patient responsibility ($)<input id="responsibility" type="number" min="0" max="99999999" step=".01" inputmode="decimal" placeholder="Optional"></label></div>
 <p class="hint">Compare totals for the same services and claim. Check prior payments and adjustments. An Explanation of Benefits (EOB) comes from your insurer.</p>
+<details><summary>Optional billing and letter details</summary><div class="fields"><label>Total billed ($)<input id="billed" type="number" min="0" max="99999999" step=".01"></label><label>Insurance paid ($)<input id="insurance" type="number" min="0" max="99999999" step=".01"></label><label>Your name<input id="bill-name" maxlength="100"></label><label>Account number<input id="account" maxlength="100"></label><label>Date of service<input id="service" type="date"></label><label>Provider or billing office<input id="provider" maxlength="150"></label></div></details>
 <label class="check"><input type="checkbox" id="established"> I have seen this practice before</label>
 <div class="actions"><button>Review bill</button><button type="reset" class="secondary">Clear</button></div>
 </form>
@@ -33,24 +35,35 @@
 <p class="sources"><a href="https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/guides-resources/how-read-your-bill">CMS bill guide</a> · <a href="https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/guides-resources/read-explanation-benefits">CMS EOB guide</a> · <a href="https://www.cms.gov/medicare/physician-fee-schedule/search">Medicare rate lookup</a> · <a href="https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-procedure-procedure-ptp-edits">CMS coding edits</a></p>
 </section>
 <section id="money" data-panel hidden>
-<h2>Find unclaimed money</h2><p>Choose states where you have lived or worked. BillShield needs only the states to build your search checklist.</p>
-<form id="money-form"><fieldset><legend>States and Washington, DC</legend><div id="states" class="states"></div></fieldset><div class="actions"><button>Build my search plan</button><button type="reset" class="secondary">Clear</button></div></form>
+<h2>Find unclaimed money</h2><p>Choose states where you have lived or worked. BillClarityKit needs only the states to build your search checklist.</p>
+<form id="money-form"><fieldset><legend>States and Washington, DC</legend><div class="actions"><button id="all-states" type="button" class="secondary">Select all states</button><button id="none-states" type="button" class="secondary">Deselect all states</button></div><div id="states" class="states"></div></fieldset><div class="fields"><label>Other names you’ve used<input id="other-names" maxlength="150"></label><label>Previous cities<input id="old-cities" maxlength="150"></label></div><div class="actions"><button>Build my search plan</button><button type="reset" class="secondary">Clear</button></div></form>
 <div id="money-result" aria-live="polite" hidden></div>
 <p class="sources"><a href="https://unclaimed.org/search/">NAUPA official program directory</a> · <a href="https://www.missingmoney.com/">MissingMoney search</a></p>
 </section>
 <section id="deposit" data-panel hidden>
-<h2>Follow up on a rental deposit</h2><p>Get a checklist and a letter requesting your balance and an explanation of deductions. The date calculator covers common California and New York residential tenancies.</p>
-<form id="deposit-form"><div class="fields"><label>State or district<select id="deposit-state" required></select></label><label>Date you gave up possession<input id="vacated" type="date" min="1900-01-01" max="9999-12-01" required></label><label>Deposit paid ($)<input id="paid" type="number" min="0" max="99999999" step=".01" inputmode="decimal" placeholder="Optional"></label></div><div class="actions"><button>Prepare my follow-up</button><button type="reset" class="secondary">Clear</button></div></form>
+<h2>Follow up on a rental deposit</h2><p>Get a checklist and a letter requesting your balance and an explanation of deductions. The date calculator covers selected state rules. Use the date required by your state if lease termination and move-out differ.</p>
+<form id="deposit-form"><div class="fields"><label>State or district<select id="deposit-state" required></select></label><label>Date you gave up possession<input id="vacated" type="date" min="1900-01-01" max="9999-12-01" required></label><label>Deposit paid ($)<input id="paid" type="number" min="0" max="99999999" step=".01" inputmode="decimal" placeholder="Optional"></label><label>Your name<input id="tenant-name" maxlength="100"></label><label>Landlord or property name<input id="landlord" maxlength="150"></label><label>Forwarding address<input id="forwarding" maxlength="200"></label></div><label class="check"><input id="forwarding-written" type="checkbox"> I provided my forwarding address in writing</label><div class="actions"><button>Prepare my follow-up</button><button type="reset" class="secondary">Clear</button></div></form>
 <div id="deposit-result" aria-live="polite" hidden></div>
 <p class="sources"><a href="https://oag.ca.gov/system/files/media/Know-Your-Rights-Security-Deposits-English.pdf">California Attorney General</a> · <a href="https://www.nysenate.gov/legislation/laws/GOB/7-108">New York GOB § 7-108</a> · <a href="https://www.usa.gov/tenant-rights">USA.gov tenant resources</a></p>
 </section>
+<section id="pipeline" data-panel hidden><h2>How the tools work</h2><p>Enter details, review local calculations and official references, then take a checklist or editable letter with you. The three tools require no account, paid API, or document upload.</p><ol><li>Bill Decoder · review lines, compare an EOB, and draft a request.</li><li>Lost Money Finder · find official programs and build your search plan.</li><li>Deposit Defender · calculate a covered date and write a follow-up.</li></ol><p>Next, use community feedback to improve reference coverage and make the first useful action easier to find.</p><a href="https://github.com/ImanCognitiveArch/BillShield/blob/main/PIPELINE.md">View the project pipeline</a></section>
 </section>
 <section class="notes"><div><h2>Private by design</h2><p>Bill text, files, dollar amounts, selected states and letters are processed in memory on this page. Closing or reloading clears the workspace. Downloads and clipboard use are your choice.</p></div><div><h2>Pass it on</h2><p>Share the tool with someone facing a confusing bill. The link contains only the site address.</p><button type="button" id="share" class="secondary">Copy site link</button><span id="share-status" role="status"></span></div></section>
-<section id="discussion" class="workspace"><h2>Community feedback</h2><p>Share suggestions about the tool. Comments and replies go to a moderation queue and may be published. Leave out names, contact details, bills and personal stories with identifying details.</p>
-<button id="load-comments" class="secondary" type="button">Load discussion</button>
-<div id="comments"></div>
-<form id="comment-form" hidden><p id="reply-label" hidden></p><label for="comment">Comment</label><textarea id="comment" rows="3" minlength="8" maxlength="700" required></textarea><label class="check"><input type="checkbox" required> I’ve removed personal and medical details.</label><div class="actions"><button>Submit for review</button><button id="cancel-reply" type="button" class="secondary" hidden>Cancel reply</button></div></form>
-<p id="comment-status" class="status" role="status"></p></section>
+<section id="discussion" class="workspace community">
+<h2>Community Lounge</h2><p>Share a win, ask a general question, or pass on a billing tip. Posts appear immediately. A nickname is optional.</p>
+<p class="hint">Posts, replies and GIF links are public. Keep bills, names and account details to yourself.</p>
+<form id="comment-form"><div class="reply-controls" id="reply-controls" hidden><span id="reply-label"></span> <button id="cancel-reply" type="button" class="secondary">Cancel reply</button></div>
+<label for="nickname">Nickname (optional)</label><input id="nickname" maxlength="32" placeholder="Anonymous">
+<label for="comment">Your post</label><textarea id="comment" rows="3" minlength="2" maxlength="700" required></textarea>
+<details id="gif-picker"><summary>Add a GIF</summary><div class="gif-grid" id="gif-options"></div><label>Or add a direct HTTPS .gif link<input id="gif-url" type="url" maxlength="400" placeholder="https://…/reaction.gif"></label><p class="hint">External GIF links open only when a reader chooses them.</p></details>
+<div class="actions"><span id="gif-selection"></span><button id="clear-gif" type="button" class="secondary" hidden>Remove GIF</button><button>Post comment</button></div>
+</form>
+<p id="comment-status" class="status" role="status"></p>
+<div id="comments" aria-live="polite"></div>
+<button id="load-comments" class="secondary" type="button">Refresh discussion</button>
+</section>
+<section id="creator" class="workspace creator"><div><h2>Have an idea for a new free tool?</h2><p>Tell the creator what bill, contract, or everyday expense you’d like to understand. Your suggestion goes to the creator’s inbox.</p><p class="hint">Leave out personal details and account numbers.</p></div>
+<form id="feature-form"><label for="feature-idea">Your suggestion</label><textarea id="feature-idea" rows="3" minlength="8" maxlength="1000" required></textarea><button>Send to Creator</button><p id="feature-status" class="status" role="status"></p></form></section>
 </main>
-<footer class="wrap">BillShield v0.1.0 · MIT · Information and templates for your own review. Check applicable deadlines and rules with official sources.</footer>
+<footer class="wrap">BillClarityKit v0.2.0 · MIT · Informational only, not medical or legal advice. Verify with your billing office and your state’s official housing site.</footer>
 </body></html>

@@ -9,12 +9,15 @@ export async function extract(file, onStatus, signal) {
   async function recognize(input) {
     signal.throwIfAborted();
     if (!worker) {
-      await import('./vendor/tesseract.min.js');
+      const standalone = globalThis.billStandaloneAssets;
+      const assetOptions = standalone ? await standalone.ocr() : {};
+      if (!standalone) await import('./vendor/tesseract.min.js');
       worker = await globalThis.Tesseract.createWorker('eng', 1, {
         workerPath:'./vendor/worker.min.js',
         workerBlobURL:false,
         langPath:'./vendor',
         corePath:'./vendor/tesseract-core-lstm.wasm.js',
+        ...assetOptions,
         cacheMethod:'none',
         logger: data => {
           if (data.status === 'recognizing text') onStatus('Reading text… ' + Math.round(data.progress * 100) + '%');
@@ -36,8 +39,9 @@ export async function extract(file, onStatus, signal) {
         return {text:await recognize(canvas), limited:false};
       } finally { image.close(); }
     }
-    const engine = await import('./vendor/pdf.mjs');
-    engine.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.mjs', import.meta.url).href;
+    const standalone = globalThis.billStandaloneAssets;
+    const engine = standalone ? await standalone.pdf() : await import('./vendor/pdf.mjs');
+    if (!standalone) engine.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.mjs', import.meta.url).href;
     loadingTask = engine.getDocument({data:new Uint8Array(await file.arrayBuffer()), isEvalSupported:false, useWasm:false});
     const pdf = await loadingTask.promise;
     const pages = [];
