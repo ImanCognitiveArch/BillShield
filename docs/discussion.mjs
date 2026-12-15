@@ -33,7 +33,12 @@ function image(src,alt) {
   const item = node('img',null,'reaction-gif');
   item.referrerPolicy = 'no-referrer';
   item.alt = alt;
-  item.src = src;
+  if (src.startsWith('reactions/')) {
+    item.addEventListener('error',() => {
+      item.replaceWith(node('p','GIF could not load: ' + src));
+    },{once:true});
+  }
+  item.src = new URL(src, import.meta.url).href;
   return item;
 }
 function identity() {
