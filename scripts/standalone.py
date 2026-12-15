@@ -10,7 +10,7 @@ root = Path(__file__).resolve().parents[1]
 docs = root / "docs"
 html = (docs / "index.html").read_text()
 css = (docs / "style.css").read_text()
-modules = ["core.mjs", "medicare.mjs", "bill-lines.mjs", "state-programs.mjs", "extract.mjs", "app.mjs"]
+modules = ["core.mjs", "medicare.mjs", "bill-lines.mjs", "state-programs.mjs", "extract.mjs", "drug-prices.mjs", "app.mjs"]
 sources = {name: (docs / name).read_text() for name in modules}
 sources["app.mjs"] = sources["app.mjs"].replace("import {connectDiscussion} from './discussion.mjs';", "").replace("connectDiscussion();", "")
 names = ["pdf.mjs", "pdf.worker.mjs", "tesseract.min.js", "worker.min.js", "tesseract-core-lstm.wasm.js", "eng.traineddata.gz"]
@@ -26,6 +26,7 @@ function bytes(name) {
 function js(source) { return URL.createObjectURL(new Blob([source],{type:'text/javascript'})); }
 function workerAsset(name) { return urls[name] ||= js(bytes(name)); }
 globalThis.billStandaloneAssets = {
+  data: __DATA__,
   async pdf() {
     const handler = await import(workerAsset('pdf.worker.mjs'));
     globalThis.pdfjsWorker = handler;
@@ -45,12 +46,16 @@ globalThis.billStandaloneAssets = {
   }
 };
 for (const [name,source] of Object.entries(sources)) {
-  const rewritten = source.replace(/(['"])\\.\\/(core|medicare|bill-lines|state-programs|extract)\\.mjs\\1/g,
+  const rewritten = source.replace(/(['"])\\.\\/(core|medicare|bill-lines|state-programs|extract|drug-prices)\\.mjs\\1/g,
     (match,quote,base) => quote+urls[base+'.mjs']+quote);
   urls[name] = js(rewritten);
 }
 await import(urls['app.mjs']);"""
 boot = boot.replace("__SOURCES__", json.dumps(sources).replace("<", "\\u003c")).replace("__ASSETS__", json.dumps(assets))
+snapshots = {name: json.loads((docs / "data" / (name + ".json")).read_text()) for name in ["nadac", "alerts"]}
+boot = boot.replace("__DATA__",json.dumps(snapshots).replace("<","\\u003c"))
+logo = "data:image/png;base64," + base64.b64encode((docs / "logo.png").read_bytes()).decode()
+html = html.replace('href="logo.png"', 'href="'+logo+'"').replace('src="logo.png"', 'src="'+logo+'"')
 digest = base64.b64encode(hashlib.sha256(boot.encode()).digest()).decode()
 style_digest = base64.b64encode(hashlib.sha256(css.encode()).digest()).decode()
 policy = f"default-src 'none'; script-src 'sha256-{digest}' blob: 'wasm-unsafe-eval'; style-src 'sha256-{style_digest}'; connect-src blob:; img-src data: blob:; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"

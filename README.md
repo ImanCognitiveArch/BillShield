@@ -1,6 +1,13 @@
 # BillClarityKit
 
-**Know what you owe.** Three browser-local tools for U.S. households, with a fictional medical-bill demo you can try before entering anything.
+<img src="docs/logo.png" alt="BillClarityKit logo" width="100" height="100">
+
+[![Verify and publish](https://github.com/ImanCognitiveArch/BillShield/actions/workflows/pages.yml/badge.svg)](https://github.com/ImanCognitiveArch/BillShield/actions/workflows/pages.yml)
+[![Official data refresh](https://github.com/ImanCognitiveArch/BillShield/actions/workflows/update-prices.yml/badge.svg)](https://github.com/ImanCognitiveArch/BillShield/actions/workflows/update-prices.yml)
+[![Latest release](https://img.shields.io/github/v/release/ImanCognitiveArch/BillShield)](https://github.com/ImanCognitiveArch/BillShield/releases)
+[![MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+**Know what you owe.** Four browser-local tools for U.S. households, with a fictional medical-bill demo you can try before entering anything.
 
 [Open BillShield](https://imancognitivearch.github.io/BillShield/)
 
@@ -8,7 +15,25 @@
 - **Unclaimed money.** Select states to get navigation links and a free official search checklist. Search and claim through state programs.
 - **Rental deposits.** Prepare a follow-up letter and see a date estimate for covered states.
 
-Bill text, documents, amounts and letters stay in page memory until you clear the workspace or leave. PDF.js and Tesseract assets are served from the same static site. No model, API key, analytics, or service account is required to use the three tools. Public discussion is optional. Loading or posting discussion uses a separate Supabase project. Current guest posts appear immediately. Earlier posts submitted for approval remain governed by their original approval status. Platform logs can contain ordinary request metadata.
+- **Drug Price Truth.** Look up a generic or brand alias, select the matching formulation and amount dispensed, and compare a CMS acquisition cost reference with your receipt.
+
+| Tool | You enter | You get |
+| --- | --- | --- |
+| Bill Decoder | Bill lines, optional EOB amounts or scanned document | Itemized review, flags, questions and an editable letter |
+| Lost Money Finder | States where you lived or worked | Official programs and a search checklist |
+| Deposit Defender | State, date and optional deposit details | A sourced date estimate where available, checklist and letter |
+| Drug Price Truth | Drug, strength, quantity and optional paid amount | CMS unit reference, acquisition cost estimate and pharmacy questions |
+
+```mermaid
+flowchart TD
+    visit["Open BillClarityKit"] --> tool["Choose a tool"]
+    tool --> browser["Enter details in the browser"]
+    browser -->|Bill or deposit| letter["Check findings and edit a letter"]
+    browser -->|Unclaimed money| checklist["Open official search routes"]
+    browser -->|Drug price| compare["Compare with the local CMS snapshot"]
+```
+
+Bill text, documents, amounts and letters stay in page memory until you clear the workspace or leave. PDF.js and Tesseract assets are served from the same static site. No model, API key, analytics, or service account is required to use the four tools. Public discussion is optional. Loading or posting discussion uses a separate Supabase project. Current guest posts appear immediately. Earlier posts submitted for approval remain governed by their original approval status. Platform logs can contain ordinary request metadata.
 
 ## Run locally
 
@@ -40,3 +65,16 @@ The public product name changed after finding an unrelated medical-bill and EOB 
 - **Send to Creator** writes to the private `feature_requests` table. Only the project owner and authorized project operators can read it. Do not enter documents or identifying details in public posts or suggestions.
 
 To build the single-file offline edition, run the local setup above, then `python scripts/standalone.py standalone/index.html`. The output embeds the PDF, OCR and language assets with attribution. Open `index.html` directly in a browser. Its discussion link leads to the online edition.
+
+
+## v0.3.0 · reference data and automation
+
+| File or job | Provenance and cadence | Failure behavior |
+| --- | --- | --- |
+| [NADAC snapshot](docs/data/nadac.json) | Current eligible weekly snapshot from the official CMS CSV catalog. Covers the curated generic entries and brand search aliases. | Keep the last valid snapshot on network, schema, or coverage failure. |
+| [Safety alerts](docs/data/alerts.json) | [FDA MedWatch](https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program/subscribe-medwatch-safety-alerts) and [FTC Consumer Alerts](https://consumer.ftc.gov/consumer-alerts) RSS. Lists up to 10 headlines. | Keep the last valid file if either feed fails. |
+| [Data refresh workflow](.github/workflows/update-prices.yml) | Mondays at 09:00 UTC and on manual dispatch. Checks both sources independently and calls the Pages workflow when a data commit is created. | Unchanged files produce no commit. A failed push cannot trigger a publication. |
+
+The CMS file has no prescription-volume ranking. The published catalog covers the requested medicines without inventing a top-200 order. Brand names are search aliases for generic references. If the same product description has multiple CMS rates, match the NDC on the package. For an inhaler use the package weight in grams as dispensed. The source snapshot date and the rate's effective date are separate.
+
+The published site requests static snapshots from its own origin. The offline HTML embeds those files and stays at the downloaded version's snapshot. User inputs remain in memory in both editions. RSS updates apply to public reference data and headlines.

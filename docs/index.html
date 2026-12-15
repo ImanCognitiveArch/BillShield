@@ -7,18 +7,19 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self' https://fuqgolikapfabicywdvr.supabase.co; worker-src 'self' blob:; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>BillClarityKit • Know what you owe</title>
+<link rel="icon" type="image/png" href="logo.png">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.mjs"></script>
 </head>
 <body>
-<header class="bar wrap"><a class="brand" href="./"><span aria-hidden="true">B</span> BillClarityKit</a><a href="https://github.com/ImanCognitiveArch/BillShield">Source on GitHub</a></header>
+<header class="bar wrap"><a class="brand" href="./"><img src="logo.png" alt="" width="36" height="36"> BillClarityKit</a><a href="https://github.com/ImanCognitiveArch/BillShield">Source on GitHub</a></header>
 <main class="wrap">
 <section class="hero">
 <div><p class="eyebrow">FREE TOOLS FOR U.S. HOUSEHOLDS</p><h1>Know what<br>you owe.</h1><div class="pledge"><strong>100% Free — and always will be free, forever.</strong><span>No paywalls, no hidden fees, no account required. Your tool inputs and documents stay on your device.</span></div><p>Read a confusing medical bill, search for money in your name, or follow up on a rental deposit. Get a concrete next step without handing over your documents.</p><button id="demo" type="button">Try a sample bill</button></div>
 <aside aria-label="Example medical bill comparison"><div class="receipt"><b>Medical bill review</b><small>FICTIONAL EXAMPLE</small><p>Provider balance <strong>$180.00</strong></p><p>EOB patient share <strong>$120.00</strong></p><p class="difference">Difference to ask about <strong>$60.00</strong></p></div></aside>
 </section>
-<section class="pipeline-card" aria-label="Project pipeline"><a href="#medical">Bill Decoder <small>Live</small></a><a href="#money">Lost Money Finder <small>Live</small></a><a href="#deposit">Deposit Defender <small>Live</small></a></section>
-<nav aria-label="Tools"><a href="#medical" data-tool="medical">Medical bills</a><a href="#money" data-tool="money">Unclaimed money</a><a href="#deposit" data-tool="deposit">Rental deposits</a><a href="#pipeline" data-tool="pipeline">Pipeline</a></nav>
+<section class="pipeline-card" aria-label="Project pipeline"><a href="#medical">Bill Decoder <small>Live</small></a><a href="#money">Lost Money Finder <small>Live</small></a><a href="#deposit">Deposit Defender <small>Live</small></a><a href="#drug">Drug Price Truth <small>Live</small></a></section>
+<nav aria-label="Tools"><a href="#medical" data-tool="medical">Medical bills</a><a href="#money" data-tool="money">Unclaimed money</a><a href="#deposit" data-tool="deposit">Rental deposits</a><a href="#drug" data-tool="drug">Drug Price Truth</a><a href="#pipeline" data-tool="pipeline">Pipeline</a></nav>
 <section id="workspace" class="workspace">
 <section id="medical" data-panel>
 <h2>Review a medical bill</h2><p>Paste itemized lines or extract text from a file. Check extracted text against the original before reviewing.</p>
@@ -46,7 +47,25 @@
 <div id="deposit-result" aria-live="polite" hidden></div>
 <p class="sources"><a href="https://oag.ca.gov/system/files/media/Know-Your-Rights-Security-Deposits-English.pdf">California Attorney General</a> · <a href="https://www.nysenate.gov/legislation/laws/GOB/7-108">New York GOB § 7-108</a> · <a href="https://www.usa.gov/tenant-rights">USA.gov tenant resources</a></p>
 </section>
-<section id="pipeline" data-panel hidden><h2>How the tools work</h2><p>Enter details, review local calculations and official references, then take a checklist or editable letter with you. The three tools require no account, paid API, or document upload.</p><ol><li>Bill Decoder · review lines, compare an EOB, and draft a request.</li><li>Lost Money Finder · find official programs and build your search plan.</li><li>Deposit Defender · calculate a covered date and write a follow-up.</li></ol><p>Next, use community feedback to improve reference coverage and make the first useful action easier to find.</p><a href="https://github.com/ImanCognitiveArch/BillShield/blob/main/PIPELINE.md">View the project pipeline</a></section>
+<section id="drug" data-panel hidden>
+<h2>What does your pharmacy actually pay?</h2>
+<p>See a national pharmacy acquisition cost reference for your drug, compare it with what you paid, and get questions to ask your pharmacist.</p>
+<p class="hint">Match the strength and form on your label. Brand names help you find the generic entry. A reference is not a quote from your pharmacy.</p>
+<form id="drug-form" autocomplete="off">
+<label for="drug-search">Drug name</label><input id="drug-search" placeholder="Try atorvastatin or Lipitor" maxlength="80">
+<div class="fields"><label>Matching drug<select id="drug-match" disabled></select></label><label>Strength and form<select id="drug-strength" disabled></select></label>
+<label>Quantity<span id="quantity-unit"></span><input id="drug-quantity" type="number" value="30" min="1" max="100000" step="1" required></label>
+<label>What you paid ($)<input id="drug-paid" type="number" min="0" max="99999999" step=".01" placeholder="Optional"></label></div>
+<p id="drug-notice" class="status" role="status"></p>
+<div class="actions"><button>Check price</button><button type="reset" class="secondary">Clear</button></div>
+</form>
+<div id="drug-result" class="result" aria-live="polite" hidden></div>
+<h3>Questions to ask your pharmacist</h3><ul id="pharmacist-questions"></ul><button id="copy-pharmacist" type="button" class="secondary">Copy questions</button><p id="copy-pharmacist-status" role="status"></p>
+<h3>Price Updates</h3><p id="nadac-updated" role="status">Loading local price snapshot…</p><p id="drug-cms"></p>
+<h3>Safety Alerts (from official RSS)</h3><p id="alerts-updated">Alerts not yet loaded — the weekly check refreshes this section.</p><ul id="official-alerts"></ul>
+<p class="sources"><a href="https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/medwatch/rss.xml">FDA MedWatch RSS</a> · <a href="https://consumer.ftc.gov/blog/gd-rss.xml">FTC Consumer Alerts RSS</a></p>
+</section>
+<section id="pipeline" data-panel hidden><h2>How the tools work</h2><p>Enter details, review local calculations and official references, then take a checklist or editable letter with you. The four tools require no account, paid API, or document upload.</p><ol><li>Bill Decoder · review lines, compare an EOB, and draft a request.</li><li>Lost Money Finder · find official programs and build your search plan.</li><li>Deposit Defender · calculate a covered date and write a follow-up.</li><li>Drug Price Truth · compare a local CMS acquisition cost reference with your pharmacy receipt.</li></ol><h3>How auto-update works</h3><p>A weekly GitHub Action checks the CMS NADAC CSV and the FDA and FTC RSS feeds, converts them to static JSON, and publishes a new GitHub Pages build when the files change. Your tool inputs never enter the update pipeline.</p><p>Next in the pipeline: Scam Text Checker.</p><p>Next, use community feedback to improve reference coverage and make the first useful action easier to find.</p><a href="https://github.com/ImanCognitiveArch/BillShield/blob/main/PIPELINE.md">View the project pipeline</a></section>
 </section>
 <section class="notes"><div><h2>Private by design</h2><p>Bill text, files, dollar amounts, selected states and letters are processed in memory on this page. Closing or reloading clears the workspace. Downloads and clipboard use are your choice.</p></div><div><h2>Pass it on</h2><p>Share the tool with someone facing a confusing bill. The link contains only the site address.</p><button type="button" id="share" class="secondary">Copy site link</button><span id="share-status" role="status"></span></div></section>
 <section id="discussion" class="workspace community">
@@ -65,5 +84,5 @@
 <section id="creator" class="workspace creator"><div><h2>Have an idea for a new free tool?</h2><p>Tell the creator what bill, contract, or everyday expense you’d like to understand. Your suggestion goes to the creator’s inbox.</p><p class="hint">Leave out personal details and account numbers.</p></div>
 <form id="feature-form"><label for="feature-idea">Your suggestion</label><textarea id="feature-idea" rows="3" minlength="8" maxlength="1000" required></textarea><button>Send to Creator</button><p id="feature-status" class="status" role="status"></p></form></section>
 </main>
-<footer class="wrap">BillClarityKit v0.2.0 · MIT · Informational only, not medical or legal advice. Verify with your billing office and your state’s official housing site.</footer>
+<footer class="wrap">BillClarityKit v0.3.0 · MIT · Informational only, not medical or legal advice. Verify with your billing office and your state’s official housing site.<p>Informational only, not medical advice. Prices are reference acquisition costs, not your final price. Confirm with your pharmacist.</p></footer>
 </body></html>

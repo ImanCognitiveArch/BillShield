@@ -1,0 +1,51 @@
+name: Refresh NADAC and official alerts
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+concurrency:
+  group: official-data-refresh
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.publish.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh curated CMS NADAC snapshot
+        run: python scripts/update_data.py nadac
+      - name: Refresh FDA MedWatch and FTC Consumer Alerts RSS
+        run: python scripts/update_data.py alerts
+      - name: Commit changed data only
+        id: publish
+        run: |
+          git add -- docs/data/nadac.json docs/data/alerts.json
+          if git diff --cached --quiet; then
+            echo "The official snapshots are unchanged."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore: weekly price + alerts update $(date -u +%F)"
+          git push origin HEAD:main
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  publish:
+    needs: update
+    if: needs.update.outputs.revision != ''
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      revision: ${{ needs.update.outputs.revision }}

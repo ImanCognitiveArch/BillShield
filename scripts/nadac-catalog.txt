@@ -1,0 +1,32 @@
+# Generic|Brand aliases|CMS description template|Strength numbers|unit
+Atorvastatin|Lipitor|ATORVASTATIN {} MG TABLET|10,20,40|EA
+Metformin|Glucophage|METFORMIN HCL {} MG TABLET|500,850|EA
+Lisinopril|Prinivil;Zestril|LISINOPRIL {} MG TABLET|10,20|EA
+Amlodipine|Norvasc|AMLODIPINE BESYLATE {} MG TAB|5,10|EA
+Omeprazole|Prilosec|OMEPRAZOLE DR {} MG CAPSULE|20,40|EA
+Sertraline|Zoloft|SERTRALINE HCL {} MG TABLET|50,100|EA
+Albuterol HFA|ProAir HFA|ALBUTEROL HFA {} MCG INHALER|90|GM
+Levothyroxine|Synthroid;Levoxyl|LEVOTHYROXINE {} MCG TABLET|50,100|EA
+Losartan|Cozaar|LOSARTAN POTASSIUM {} MG TAB|50|EA
+Gabapentin|Neurontin|GABAPENTIN {} MG CAPSULE|300|EA
+Hydrochlorothiazide|Microzide|HYDROCHLOROTHIAZIDE {} MG TAB|25|EA
+Simvastatin|Zocor|SIMVASTATIN {} MG TABLET|20|EA
+Amoxicillin|Amoxil|AMOXICILLIN {} MG CAPSULE|500|EA
+Azithromycin|Zithromax|AZITHROMYCIN {} MG TABLET|250|EA
+Ibuprofen|Motrin|IBUPROFEN {} MG TABLET|600|EA
+Trazodone|Desyrel|TRAZODONE {} MG TABLET|50|EA
+Fluoxetine|Prozac|FLUOXETINE HCL {} MG CAPSULE|20|EA
+Escitalopram|Lexapro|ESCITALOPRAM {} MG TABLET|10|EA
+Bupropion SR|Wellbutrin SR|BUPROPION HCL SR {} MG TABLET|150|EA
+Bupropion XL|Wellbutrin XL|BUPROPION HCL XL {} MG TABLET|150|EA
+Pantoprazole|Protonix|PANTOPRAZOLE SOD DR {} MG TAB|40|EA
+Montelukast|Singulair|MONTELUKAST SOD {} MG TABLET|10|EA
+Tamsulosin|Flomax|TAMSULOSIN HCL {} MG CAPSULE|0.4|EA
+Metoprolol tartrate|Lopressor|METOPROLOL TARTRATE {} MG TAB|50|EA
+Furosemide|Lasix|FUROSEMIDE {} MG TABLET|40|EA
+Prednisone|Deltasone|PREDNISONE {} MG TABLET|10,20|EA
+Cephalexin|Keflex|CEPHALEXIN {} MG CAPSULE|500|EA
+Doxycycline hyclate|Vibramycin|DOXYCYCLINE HYCLATE {} MG CAP|100|EA
+Atenolol|Tenormin|ATENOLOL {} MG TABLET|50|EA
+Clonazepam|Klonopin|CLONAZEPAM {} MG TABLET|0.5|EA
+Tramadol|Ultram|TRAMADOL HCL {} MG TABLET|50|EA

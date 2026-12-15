@@ -1,0 +1,656 @@
+{
+  "updated": "2026-12-09",
+  "source": "CMS NADAC",
+  "source_url": "https://www.medicaid.gov/medicaid/prescription-drugs/pharmacy-pricing",
+  "drugs": [
+    {
+      "generic": "Albuterol HFA",
+      "brand": "ProAir HFA",
+      "aliases": [
+        "ProAir HFA"
+      ],
+      "strength": "90 mcg per actuation",
+      "unit": "GM",
+      "description": "ALBUTEROL HFA 90 MCG INHALER",
+      "nadac_per_unit": 1.49523,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": [
+        "00093317431",
+        "17270074000",
+        "45802008801",
+        "68180096301",
+        "69238129101"
+      ]
+    },
+    {
+      "generic": "Albuterol HFA",
+      "brand": "ProAir HFA",
+      "aliases": [
+        "ProAir HFA"
+      ],
+      "strength": "90 mcg per actuation",
+      "unit": "GM",
+      "description": "ALBUTEROL HFA 90 MCG INHALER",
+      "nadac_per_unit": 1.83405,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": [
+        "66993001968",
+        "69097002160"
+      ]
+    },
+    {
+      "generic": "Albuterol HFA",
+      "brand": "ProAir HFA",
+      "aliases": [
+        "ProAir HFA"
+      ],
+      "strength": "90 mcg per actuation",
+      "unit": "GM",
+      "description": "ALBUTEROL HFA 90 MCG INHALER",
+      "nadac_per_unit": 2.09106,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": [
+        "00054074287",
+        "00781729685",
+        "60687066291",
+        "69097014260",
+        "76282067942"
+      ]
+    },
+    {
+      "generic": "Amlodipine",
+      "brand": "Norvasc",
+      "aliases": [
+        "Norvasc"
+      ],
+      "strength": "10 mg",
+      "unit": "EA",
+      "description": "AMLODIPINE BESYLATE 10 MG TAB",
+      "nadac_per_unit": 0.01433,
+      "nadac_date": "2026-12-02",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Amlodipine",
+      "brand": "Norvasc",
+      "aliases": [
+        "Norvasc"
+      ],
+      "strength": "5 mg",
+      "unit": "EA",
+      "description": "AMLODIPINE BESYLATE 5 MG TAB",
+      "nadac_per_unit": 0.01012,
+      "nadac_date": "2026-12-02",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Amoxicillin",
+      "brand": "Amoxil",
+      "aliases": [
+        "Amoxil"
+      ],
+      "strength": "500 mg",
+      "unit": "EA",
+      "description": "AMOXICILLIN 500 MG CAPSULE",
+      "nadac_per_unit": 0.07753,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Atenolol",
+      "brand": "Tenormin",
+      "aliases": [
+        "Tenormin"
+      ],
+      "strength": "50 mg",
+      "unit": "EA",
+      "description": "ATENOLOL 50 MG TABLET",
+      "nadac_per_unit": 0.02364,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Atorvastatin",
+      "brand": "Lipitor",
+      "aliases": [
+        "Lipitor"
+      ],
+      "strength": "10 mg",
+      "unit": "EA",
+      "description": "ATORVASTATIN 10 MG TABLET",
+      "nadac_per_unit": 0.02283,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Atorvastatin",
+      "brand": "Lipitor",
+      "aliases": [
+        "Lipitor"
+      ],
+      "strength": "20 mg",
+      "unit": "EA",
+      "description": "ATORVASTATIN 20 MG TABLET",
+      "nadac_per_unit": 0.02841,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Atorvastatin",
+      "brand": "Lipitor",
+      "aliases": [
+        "Lipitor"
+      ],
+      "strength": "40 mg",
+      "unit": "EA",
+      "description": "ATORVASTATIN 40 MG TABLET",
+      "nadac_per_unit": 0.03668,
+      "nadac_date": "2026-12-02",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Azithromycin",
+      "brand": "Zithromax",
+      "aliases": [
+        "Zithromax"
+      ],
+      "strength": "250 mg",
+      "unit": "EA",
+      "description": "AZITHROMYCIN 250 MG TABLET",
+      "nadac_per_unit": 0.27108,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Bupropion SR",
+      "brand": "Wellbutrin SR",
+      "aliases": [
+        "Wellbutrin SR"
+      ],
+      "strength": "150 mg",
+      "unit": "EA",
+      "description": "BUPROPION HCL SR 150 MG TABLET",
+      "nadac_per_unit": 0.08195,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": [
+        "00591354105",
+        "00591354125",
+        "00591354160",
+        "00904746561",
+        "31722006701",
+        "31722006705",
+        "31722006760",
+        "42806042501",
+        "42806042505",
+        "43547028909",
+        "43547028910",
+        "43547028950",
+        "43598075201",
+        "43598075205",
+        "43598075260",
+        "50228017501",
+        "50228017505",
+        "50228017560",
+        "59651084701",
+        "59651084705",
+        "68084070825",
+        "68084070895"
+      ]
+    },
+    {
+      "generic": "Bupropion SR",
+      "brand": "Wellbutrin SR",
+      "aliases": [
+        "Wellbutrin SR"
+      ],
+      "strength": "150 mg",
+      "unit": "EA",
+      "description": "BUPROPION HCL SR 150 MG TABLET",
+      "nadac_per_unit": 0.27146,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": [
+        "00591354360",
+        "00591354376",
+        "42806041360",
+        "43598086360"
+      ]
+    },
+    {
+      "generic": "Bupropion XL",
+      "brand": "Wellbutrin XL",
+      "aliases": [
+        "Wellbutrin XL"
+      ],
+      "strength": "150 mg",
+      "unit": "EA",
+      "description": "BUPROPION HCL XL 150 MG TABLET",
+      "nadac_per_unit": 0.07473,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Cephalexin",
+      "brand": "Keflex",
+      "aliases": [
+        "Keflex"
+      ],
+      "strength": "500 mg",
+      "unit": "EA",
+      "description": "CEPHALEXIN 500 MG CAPSULE",
+      "nadac_per_unit": 0.111,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Clonazepam",
+      "brand": "Klonopin",
+      "aliases": [
+        "Klonopin"
+      ],
+      "strength": "0.5 mg",
+      "unit": "EA",
+      "description": "CLONAZEPAM 0.5 MG TABLET",
+      "nadac_per_unit": 0.01977,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Doxycycline hyclate",
+      "brand": "Vibramycin",
+      "aliases": [
+        "Vibramycin"
+      ],
+      "strength": "100 mg",
+      "unit": "EA",
+      "description": "DOXYCYCLINE HYCLATE 100 MG CAP",
+      "nadac_per_unit": 0.11238,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Escitalopram",
+      "brand": "Lexapro",
+      "aliases": [
+        "Lexapro"
+      ],
+      "strength": "10 mg",
+      "unit": "EA",
+      "description": "ESCITALOPRAM 10 MG TABLET",
+      "nadac_per_unit": 0.03869,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Fluoxetine",
+      "brand": "Prozac",
+      "aliases": [
+        "Prozac"
+      ],
+      "strength": "20 mg",
+      "unit": "EA",
+      "description": "FLUOXETINE HCL 20 MG CAPSULE",
+      "nadac_per_unit": 0.02921,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Furosemide",
+      "brand": "Lasix",
+      "aliases": [
+        "Lasix"
+      ],
+      "strength": "40 mg",
+      "unit": "EA",
+      "description": "FUROSEMIDE 40 MG TABLET",
+      "nadac_per_unit": 0.02932,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Gabapentin",
+      "brand": "Neurontin",
+      "aliases": [
+        "Neurontin"
+      ],
+      "strength": "300 mg",
+      "unit": "EA",
+      "description": "GABAPENTIN 300 MG CAPSULE",
+      "nadac_per_unit": 0.03342,
+      "nadac_date": "2026-12-02",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Hydrochlorothiazide",
+      "brand": "Microzide",
+      "aliases": [
+        "Microzide"
+      ],
+      "strength": "25 mg",
+      "unit": "EA",
+      "description": "HYDROCHLOROTHIAZIDE 25 MG TAB",
+      "nadac_per_unit": 0.0112,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Ibuprofen",
+      "brand": "Motrin",
+      "aliases": [
+        "Motrin"
+      ],
+      "strength": "600 mg",
+      "unit": "EA",
+      "description": "IBUPROFEN 600 MG TABLET",
+      "nadac_per_unit": 0.04262,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Levothyroxine",
+      "brand": "Synthroid",
+      "aliases": [
+        "Synthroid",
+        "Levoxyl"
+      ],
+      "strength": "100 mcg",
+      "unit": "EA",
+      "description": "LEVOTHYROXINE 100 MCG TABLET",
+      "nadac_per_unit": 0.05168,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Levothyroxine",
+      "brand": "Synthroid",
+      "aliases": [
+        "Synthroid",
+        "Levoxyl"
+      ],
+      "strength": "50 mcg",
+      "unit": "EA",
+      "description": "LEVOTHYROXINE 50 MCG TABLET",
+      "nadac_per_unit": 0.04245,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Lisinopril",
+      "brand": "Prinivil",
+      "aliases": [
+        "Prinivil",
+        "Zestril"
+      ],
+      "strength": "10 mg",
+      "unit": "EA",
+      "description": "LISINOPRIL 10 MG TABLET",
+      "nadac_per_unit": 0.01806,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Lisinopril",
+      "brand": "Prinivil",
+      "aliases": [
+        "Prinivil",
+        "Zestril"
+      ],
+      "strength": "20 mg",
+      "unit": "EA",
+      "description": "LISINOPRIL 20 MG TABLET",
+      "nadac_per_unit": 0.02449,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Losartan",
+      "brand": "Cozaar",
+      "aliases": [
+        "Cozaar"
+      ],
+      "strength": "50 mg",
+      "unit": "EA",
+      "description": "LOSARTAN POTASSIUM 50 MG TAB",
+      "nadac_per_unit": 0.03357,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Metformin",
+      "brand": "Glucophage",
+      "aliases": [
+        "Glucophage"
+      ],
+      "strength": "500 mg",
+      "unit": "EA",
+      "description": "METFORMIN HCL 500 MG TABLET",
+      "nadac_per_unit": 0.01482,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Metformin",
+      "brand": "Glucophage",
+      "aliases": [
+        "Glucophage"
+      ],
+      "strength": "850 mg",
+      "unit": "EA",
+      "description": "METFORMIN HCL 850 MG TABLET",
+      "nadac_per_unit": 0.02569,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Metoprolol tartrate",
+      "brand": "Lopressor",
+      "aliases": [
+        "Lopressor"
+      ],
+      "strength": "50 mg",
+      "unit": "EA",
+      "description": "METOPROLOL TARTRATE 50 MG TAB",
+      "nadac_per_unit": 0.02127,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Montelukast",
+      "brand": "Singulair",
+      "aliases": [
+        "Singulair"
+      ],
+      "strength": "10 mg",
+      "unit": "EA",
+      "description": "MONTELUKAST SOD 10 MG TABLET",
+      "nadac_per_unit": 0.04307,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Omeprazole",
+      "brand": "Prilosec",
+      "aliases": [
+        "Prilosec"
+      ],
+      "strength": "20 mg",
+      "unit": "EA",
+      "description": "OMEPRAZOLE DR 20 MG CAPSULE",
+      "nadac_per_unit": 0.03116,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Omeprazole",
+      "brand": "Prilosec",
+      "aliases": [
+        "Prilosec"
+      ],
+      "strength": "40 mg",
+      "unit": "EA",
+      "description": "OMEPRAZOLE DR 40 MG CAPSULE",
+      "nadac_per_unit": 0.04964,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Pantoprazole",
+      "brand": "Protonix",
+      "aliases": [
+        "Protonix"
+      ],
+      "strength": "40 mg",
+      "unit": "EA",
+      "description": "PANTOPRAZOLE SOD DR 40 MG TAB",
+      "nadac_per_unit": 0.0376,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Prednisone",
+      "brand": "Deltasone",
+      "aliases": [
+        "Deltasone"
+      ],
+      "strength": "10 mg",
+      "unit": "EA",
+      "description": "PREDNISONE 10 MG TABLET",
+      "nadac_per_unit": 0.05147,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Prednisone",
+      "brand": "Deltasone",
+      "aliases": [
+        "Deltasone"
+      ],
+      "strength": "20 mg",
+      "unit": "EA",
+      "description": "PREDNISONE 20 MG TABLET",
+      "nadac_per_unit": 0.06458,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Sertraline",
+      "brand": "Zoloft",
+      "aliases": [
+        "Zoloft"
+      ],
+      "strength": "100 mg",
+      "unit": "EA",
+      "description": "SERTRALINE HCL 100 MG TABLET",
+      "nadac_per_unit": 0.05188,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Sertraline",
+      "brand": "Zoloft",
+      "aliases": [
+        "Zoloft"
+      ],
+      "strength": "50 mg",
+      "unit": "EA",
+      "description": "SERTRALINE HCL 50 MG TABLET",
+      "nadac_per_unit": 0.03551,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Simvastatin",
+      "brand": "Zocor",
+      "aliases": [
+        "Zocor"
+      ],
+      "strength": "20 mg",
+      "unit": "EA",
+      "description": "SIMVASTATIN 20 MG TABLET",
+      "nadac_per_unit": 0.03093,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Tamsulosin",
+      "brand": "Flomax",
+      "aliases": [
+        "Flomax"
+      ],
+      "strength": "0.4 mg",
+      "unit": "EA",
+      "description": "TAMSULOSIN HCL 0.4 MG CAPSULE",
+      "nadac_per_unit": 0.04757,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Tramadol",
+      "brand": "Ultram",
+      "aliases": [
+        "Ultram"
+      ],
+      "strength": "50 mg",
+      "unit": "EA",
+      "description": "TRAMADOL HCL 50 MG TABLET",
+      "nadac_per_unit": 0.02569,
+      "nadac_date": "2026-12-02",
+      "source": "CMS NADAC",
+      "ndcs": []
+    },
+    {
+      "generic": "Trazodone",
+      "brand": "Desyrel",
+      "aliases": [
+        "Desyrel"
+      ],
+      "strength": "50 mg",
+      "unit": "EA",
+      "description": "TRAZODONE 50 MG TABLET",
+      "nadac_per_unit": 0.02859,
+      "nadac_date": "2026-11-18",
+      "source": "CMS NADAC",
+      "ndcs": []
+    }
+  ]
+}

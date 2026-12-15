@@ -1,6 +1,7 @@
 import { states, cents, usd, review, medicalLetter, rules, deadline, depositLetter} from './core.mjs';
 import {billLines} from './bill-lines.mjs';
 import {statePrograms} from './state-programs.mjs';
+import {connectDrugPrices} from './drug-prices.mjs';
 import {connectDiscussion} from './discussion.mjs';
 
 const $ = id => document.getElementById(id);
@@ -102,7 +103,7 @@ function letter(container, text, name) {
 }
 function activate() {
   const hash = location.hash.slice(1);
-  const active = ['medical','money','deposit','pipeline'].includes(hash) ? hash : 'medical';
+  const active = ['medical','money','deposit','drug','pipeline'].includes(hash) ? hash : 'medical';
   document.querySelectorAll('[data-panel]').forEach(panel => { panel.hidden = panel.id !== active; });
   document.querySelectorAll('[data-tool]').forEach(tab => {
     if (tab.dataset.tool === active) tab.setAttribute('aria-current','location');
@@ -279,3 +280,4 @@ for (const name of ['medical','money','deposit']) {
 }
 $('share').onclick = () => copy(new URL('./',location.href).href,$('share-status'));
 connectDiscussion();
+connectDrugPrices();
