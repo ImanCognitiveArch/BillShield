@@ -29,3 +29,9 @@
 | Authorship | Site footer, offline build, README, package metadata, and MIT copyright notice identify the creator. |
 | Data refresh | Mondays at 16:00 UTC (08:00 PST / 09:00 PDT). The updater tries official FDA MedWatch, Recalls, then Press Releases and labels the source used. |
 | Next tool | Scam Text Checker remains queued. |
+
+### v0.3.6 · Launch polish
+
+- Bill Decoder headers stay on one line inside the scrolling table. The letter retains the correctly spelled distinction between professional and facility charges.
+- The header offers a dark-mode toggle and follows the device theme by default. Successful tool outputs get a short, decorative animation that respects reduced-motion preferences.
+- Next tool in development: Scam Text Checker.

@@ -5,6 +5,40 @@ import {connectDrugPrices} from './drug-prices.mjs';
 import {connectDiscussion} from './discussion.mjs';
 
 const $ = id => document.getElementById(id);
+const themeToggle = $('theme-toggle');
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+let theme;
+try { theme = localStorage.getItem('billclaritykit-theme'); } catch {}
+function applyTheme() {
+  const dark = theme === 'dark' || (theme !== 'light' && systemTheme.matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  themeToggle.setAttribute('aria-pressed', String(dark));
+}
+applyTheme();
+themeToggle.hidden = false;
+systemTheme.addEventListener('change', applyTheme);
+themeToggle.onclick = () => {
+  theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('billclaritykit-theme', theme); } catch {}
+  applyTheme();
+};
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let celebration;
+function celebrateResult() {
+  if (reducedMotion.matches) return;
+  celebration?.remove();
+  const burst = element('div', null, 'result-confetti');
+  burst.setAttribute('aria-hidden', 'true');
+  for (let piece = 0; piece < 16; piece++) burst.append(element('i'));
+  document.body.append(burst);
+  celebration = burst;
+  setTimeout(() => burst.remove(), 2200);
+}
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) celebration?.remove();
+});
+
 function element(tag, text, className) {
   const node = document.createElement(tag);
   if (text) node.textContent = text;
@@ -167,6 +201,7 @@ $('medical-form').onsubmit = event => {
   const billed = cents(read('billed'));
   if (billed !== null) draft += '\n\nTotal billed on my statement: ' + usd(billed) + '.';
   letter(node,draft,'billclaritykit-billing-review');
+  celebrateResult();
 };
 $('demo').onclick = () => {
   if (location.hash !== '#medical') location.hash = 'medical';
@@ -240,6 +275,7 @@ $('money-form').onsubmit = event => {
     ' · ',link('IRS refund status','https://www.irs.gov/wheres-my-refund'),
     ' · ',link('FHA mortgage insurance refunds','https://entp.hud.gov/dsrs/refunds/'));
   node.append(federal);
+  celebrateResult();
 };
 for (const [id,checked] of [['all-states',true],['none-states',false]]) {
   $(id).onclick = () => $('states').querySelectorAll('input').forEach(input => { input.checked = checked; });
@@ -269,6 +305,7 @@ $('deposit-form').onsubmit = event => {
     'If collection activity is pending, please pause it while we review this matter.';
   draft = draft.replace('Thank you,',followUp + '\n\nThank you,');
   letter(node,draft,'billclaritykit-deposit-request');
+  celebrateResult();
 };
 for (const name of ['medical','money','deposit']) {
   $(name + '-form').addEventListener('reset', () => {
@@ -280,4 +317,4 @@ for (const name of ['medical','money','deposit']) {
 }
 $('share').onclick = () => copy(new URL('./',location.href).href,$('share-status'));
 connectDiscussion();
-connectDrugPrices();
+connectDrugPrices(celebrateResult);

@@ -47,7 +47,7 @@ export function comparePrice(rate,quantity,paid) {
   const difference = paidCents === null ? null : paidCents-referenceCents;
   return {referenceCents,paidCents,difference,percent:difference === null || !referenceCents ? null : difference/referenceCents*100};
 }
-export function connectDrugPrices() {
+export function connectDrugPrices(onResult = () => {}) {
   const $ = id => document.getElementById(id);
   const form = $('drug-form'), search = $('drug-search'), choices = $('drug-match'), strength = $('drug-strength');
   const metadata = $('nadac-updated'), notice = $('drug-notice'), result = $('drug-result'), qty = $('drug-quantity');
@@ -117,6 +117,7 @@ export function connectDrugPrices() {
     }
     result.append(node('p','NADAC is a national survey-based estimate of pharmacy acquisition cost. The reference excludes dispensing fees, insurance terms and pharmacy markup. Your price can vary by pharmacy, insurance, coupons and location.'));
     result.hidden = false;
+    onResult();
   });
   const list = $('pharmacist-questions');
   questions.forEach(question => list.append(node('li',question)));
